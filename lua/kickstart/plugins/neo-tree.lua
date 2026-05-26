@@ -11,6 +11,7 @@ return {
   },
   cmd = 'Neotree',
   keys = {
+    { ',e', '<cmd>Neotree toggle<cr>', desc = 'Toggle Neo-tree', silent = true },
     { '\\', ':Neotree reveal<CR>', desc = 'NeoTree reveal', silent = true },
   },
   opts = {

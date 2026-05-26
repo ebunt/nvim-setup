@@ -1,0 +1,7 @@
+#!/bin/sh
+if [ "$1" = "-v" ] || [ "$1" = "--version" ]; then
+  printf '%s\n' 'Lua 5.1.5  Copyright (C) 1994-2026 Lua.org, PUC-Rio'
+  exit 0
+fi
+
+exec /opt/homebrew/bin/luajit "$@"
