@@ -70,6 +70,17 @@ vim.keymap.set('n', '<C-h>', '<C-w><C-h>', { desc = 'Move focus to the left wind
 vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right window' })
 vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
 vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
+vim.keymap.set('t', '<C-h>', '<C-\\><C-n><C-w>h', { desc = 'Move focus to the left window' })
+vim.keymap.set('t', '<C-l>', '<C-\\><C-n><C-w>l', { desc = 'Move focus to the right window' })
+vim.keymap.set('t', '<C-j>', '<C-\\><C-n><C-w>j', { desc = 'Move focus to the lower window' })
+vim.keymap.set('t', '<C-k>', '<C-\\><C-n><C-w>k', { desc = 'Move focus to the upper window' })
+vim.keymap.set('t', ',g', '<C-\\><C-n><cmd>lua Snacks.lazygit()<CR>', { desc = 'Toggle Lazygit' })
+vim.keymap.set(
+  't',
+  ',d',
+  [[<C-\><C-n><cmd>lua Snacks.terminal('lazydocker', { win = { position = 'right', width = 0.6 } })<CR>]],
+  { desc = 'Toggle Lazydocker' }
+)
 vim.keymap.set('i', 'jj', '<ESC>', { silent = true })
 vim.keymap.set('i', '<C-J>', 'copilot#Accept("\\<CR>")', {
   expr = true,
@@ -126,6 +137,21 @@ require('lazy').setup({
       },
       { '<leader>aa', '<cmd>ClaudeCodeDiffAccept<cr>', desc = 'Accept diff' },
       { '<leader>ad', '<cmd>ClaudeCodeDiffDeny<cr>', desc = 'Deny diff' },
+    },
+  },
+  {
+    'folke/snacks.nvim',
+    opts = {
+      lazygit = {
+        win = {
+          position = 'right',
+          width = 0.6,
+        },
+      },
+    },
+    keys = {
+      { ',g', function() Snacks.lazygit() end, desc = 'Lazygit' },
+      { ',d', function() Snacks.terminal('lazydocker', { win = { position = 'right', width = 0.6 } }) end, desc = 'Lazydocker' },
     },
   },
   {
