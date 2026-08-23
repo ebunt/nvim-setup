@@ -12,15 +12,17 @@ Single `init.lua` entry point, plugins managed with [lazy.nvim](https://github.c
 - A clipboard tool (xclip/xsel/win32yank, or macOS/Wayland native)
 - A [Nerd Font](https://www.nerdfonts.com/) (`vim.g.have_nerd_font` is `true`)
 - `npm`, `go`, `uv` for the languages below
+- `lazygit`, `lazydocker`, `stylua` for the `,g`/`,d` toggles and Lua formatting
 
 ## Install
 
 ```sh
 git clone https://github.com/ebunt/nvim-setup.git "${XDG_CONFIG_HOME:-$HOME/.config}"/nvim
-nvim
+cd "${XDG_CONFIG_HOME:-$HOME/.config}"/nvim
+make setup
 ```
 
-lazy.nvim bootstraps itself and installs plugins on first launch.
+`make setup` installs all of the above (via Homebrew on macOS, `pacman`/`yay` on Arch-based systems like Omarchy) and syncs plugins through `lazy.nvim`. Run `make help` to see individual targets (`deps`, `plugins`, `clean`).
 
 ## Layout
 

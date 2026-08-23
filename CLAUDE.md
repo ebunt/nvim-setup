@@ -8,8 +8,9 @@ Personal Neovim configuration (`~/.config/nvim`), forked from [kickstart.nvim](h
 
 ## Commands
 
+- **Initial setup** (installs all external deps + syncs plugins): `make setup` — Homebrew on macOS, `pacman`/`yay` on Arch-based systems (e.g. Omarchy). `make deps` / `make plugins` run those steps individually; `make clean` removes Neovim's data/state/cache dirs.
 - **Format Lua**: `stylua .` (config in `.stylua.toml`: 2-space indent, 160 col width, single quotes, no parens on calls). CI (`.github/workflows/stylua.yml`) runs `stylua --check .` on PRs against the upstream `nvim-lua/kickstart.nvim` repo only — it's a no-op on this fork's own remote.
-- **Sync/install plugins headlessly**: `nvim --headless "+Lazy! sync" +qa`
+- **Sync/install plugins headlessly**: `nvim --headless "+Lazy! sync" +qa` (also `make plugins`)
 - **Health check**: `:checkhealth kickstart` inside Neovim (or `nvim --headless "+checkhealth kickstart" +qa`) — reports Neovim version and required executables (`git`, `make`, `unzip`, `rg`).
 - **Reload after editing**: restart Neovim (or `:source %` for the file you're editing, but plugin-spec changes need a restart to take effect through `lazy.nvim`).
 
