@@ -108,7 +108,7 @@ vim.opt.rtp:prepend(lazypath)
 
 require('lazy').setup({
   'NMAC427/guess-indent.nvim',
-  'github/copilot.vim',
+  -- 'github/copilot.vim',
   {
     'coder/claudecode.nvim',
     dependencies = { 'folke/snacks.nvim' },
@@ -150,8 +150,20 @@ require('lazy').setup({
       },
     },
     keys = {
-      { ',g', function() Snacks.lazygit() end, desc = 'Lazygit' },
-      { ',d', function() Snacks.terminal('lazydocker', { win = { position = 'right', width = 0.6 } }) end, desc = 'Lazydocker' },
+      {
+        ',g',
+        function()
+          Snacks.lazygit()
+        end,
+        desc = 'Lazygit',
+      },
+      {
+        ',d',
+        function()
+          Snacks.terminal('lazydocker', { win = { position = 'right', width = 0.6 } })
+        end,
+        desc = 'Lazydocker',
+      },
     },
   },
   {
